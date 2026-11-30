@@ -14,6 +14,8 @@
 ^CITATION\.cff$
 ^AGENTS\.md$
 ^REVIEWING\.md$
+^PR_REVIEW\.md$
+^ISSUE_REVIEW\.md$
 ^PACKAGE_REVIEW\.md$
 ^tools/audit$
 ^tools/reference-review$
