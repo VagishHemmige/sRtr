@@ -99,6 +99,10 @@ skill defaults.
 - Never access, copy, upload or expose real SAFs. Never run real-data tests,
   even when environment variables enable them; the maintainer runs them (see
   "Testing without SAFs").
+- **No AI assistant in a session with SRTR data.** No AI assistant (Posit
+  Assistant, or any tool that runs code in an R session) runs code in, or
+  reads from, a session or folder where SRTR data is loaded or reachable, for
+  example through `SRTR_WD`. Work on real SAFs is done by people.
 - Before executing code, inspect startup files, package load hooks, test
   helpers and data guards. Start a clean process with `SRTR_WD` and
   `SRTR_LIVE_TESTS` unset. sRtr has no `.onLoad()`; `.onAttach()` reads the
@@ -221,19 +225,8 @@ devtools::check()
 
 ### Running R
 
-There are three possible ways to run code, listed in rough order of desirability:
-
-- If you're running inside Posit Assistant or otherwise have an
-  `executeCode()` tool available, use it to run code in a session that the
-  user can also interact with.
-
-- Otherwise, if an R REPL (e.g. `mcp__r__repl` or `btw::run_r`) is
-  available, use that. Note that `mcp__r__repl` uses a sandbox that blocks
-  network requests and reads/writes outside of the current directory.
-
-- Otherwise, use `Rscript -e "code"`. On Windows, `Rscript -e` can segfault on
-  multiline or complex code; in that case, write it to a temporary `.R` file
-  and run `Rscript path/to/file.R`.
+- Apart from the maintainer's live tests on real SAFs, run package code and tests only in an isolated clone, with `SRTR_WD` and `SRTR_LIVE_TESTS` unset (see "Workspace and data protection"). Use an R REPL tool if one is available; otherwise `Rscript -e "code"`, or for multiline code on Windows (where `Rscript -e` can crash) a temporary `.R` file run with `Rscript path/to/file.R`.
+- No AI assistant runs code in a session or folder with SRTR data (see "Workspace and data protection").
 
 ### Code style
 
