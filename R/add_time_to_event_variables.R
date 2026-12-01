@@ -531,7 +531,7 @@ add_txf_outcomes <- function(df) {
 #' event and censoring columns (`REC_DEATH_DT_COMPOSITE_BINARY`, `_CENSOR`,
 #' `_days`) depend on `death_window`. Counting deaths found after last
 #' follow-up while censoring survivors at last follow-up would overstate
-#' mortality (#18).
+#' mortality.
 #'
 #' Two graft failure outcomes are added. **All-cause graft failure**
 #' (`GRAFT_FAIL_ALL_CAUSE_DT`, or `GRAFT_FAIL_ALL_CAUSE_DT_KI` and
