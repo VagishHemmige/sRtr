@@ -3,10 +3,9 @@
 SRTR standard analysis files (SAFs) are restricted data. This page says
 what sRtr does to help keep them protected, what it does not do, and
 what is planned. It is a first version: sRtr’s protections are still
-being built, and each one is added here when it arrives. Planned items
-link to their GitHub issue, where the design is discussed; the [data
-protection project](https://github.com/VagishHemmige/sRtr/issues/303)
-gathers them.
+being built, and each one is added here when it arrives. The design of
+planned items is discussed in sRtr’s [data protection
+project](https://github.com/VagishHemmige/sRtr/issues/303) on GitHub.
 
 Nothing here replaces your data use agreement (DUA) or your data
 security plan. They decide what you may do; sRtr can only make the safe
@@ -19,20 +18,20 @@ path easier.
 | [Where sRtr reads and writes](#reads-and-writes) | Reads SAFs only from the folder you set with set_srtr_wd() | in place |
 |  | Sends nothing from your files over the network | in place |
 |  | Writes nothing outside tempdir() unless you give a path | in place |
-|  | Warns when your SAF folder is inside a git repository and not ignored | in place ([\#294](https://github.com/VagishHemmige/sRtr/issues/294)) |
+|  | Warns when your SAF folder is inside a git repository and not ignored | in place |
 | [Keep SAFs out of version control](#version-control) | .gitignore patterns for SAF formats (in sRtr’s own repository) | in place |
 |  | CI check that fails on SAF formats and identifier columns (in sRtr’s own repository) | in place |
-|  | Scan a project folder for files that look like SRTR data | in place ([\#294](https://github.com/VagishHemmige/sRtr/issues/294)) |
-|  | Check your project when sRtr is attached | in place ([\#294](https://github.com/VagishHemmige/sRtr/issues/294)) |
-|  | Add SAF patterns to your project’s .gitignore | in place ([\#294](https://github.com/VagishHemmige/sRtr/issues/294)) |
-|  | Commit hook that stops SRTR data being committed | in place ([\#294](https://github.com/VagishHemmige/sRtr/issues/294)) |
+|  | Scan a project folder for files that look like SRTR data | in place |
+|  | Check your project when sRtr is attached | in place |
+|  | Add SAF patterns to your project’s .gitignore | in place |
+|  | Commit hook that stops SRTR data being committed | in place |
 | [Share results, not records](#sharing-results) | Rules for sharing counts safely | in place |
-|  | Small-cell check for tables and figures | planned ([\#295](https://github.com/VagishHemmige/sRtr/issues/295)) |
-|  | Small-cell flags in summary functions | planned ([\#11](https://github.com/VagishHemmige/sRtr/issues/11)) |
+|  | Small-cell check for tables and figures | planned |
+|  | Small-cell flags in summary functions | planned |
 | [Contributing without SRTR data](#contributing) | Synthetic test data only; live tests skip without SAFs | in place |
-|  | Contributor guide to keeping SRTR data out of the repository | planned ([\#94](https://github.com/VagishHemmige/sRtr/issues/94)) |
-|  | Synthetic SAF generator for tests and examples | planned ([\#1](https://github.com/VagishHemmige/sRtr/issues/1)) |
-|  | Public center-level tables for examples that need no DUA | planned ([\#13](https://github.com/VagishHemmige/sRtr/issues/13)) |
+|  | Contributor guide to keeping SRTR data out of the repository | planned |
+|  | Synthetic SAF generator for tests and examples | planned |
+|  | Public center-level tables for examples that need no DUA | planned |
 
 ## Your agreement sets the rules
 
@@ -162,10 +161,8 @@ SAFs](https://vagishhemmige.github.io/sRtr/articles/checking-your-safs.html#shar
 explains each rule with code.
 
 **Planned:** a function that checks tables, model output and figures for
-small cells, with the threshold set by an option
-([\#295](https://github.com/VagishHemmige/sRtr/issues/295)), and
-small-cell flags in sRtr’s summary functions
-([\#11](https://github.com/VagishHemmige/sRtr/issues/11)).
+small cells, with the threshold set by an option, and small-cell flags
+in sRtr’s summary functions.
 
 ## AI assistants and help requests
 
@@ -200,11 +197,8 @@ contribute](https://vagishhemmige.github.io/sRtr/articles/development.md)
 lists work that needs no SAFs.
 
 **Planned:** a contributor guide to keeping SRTR data out of the
-repository ([\#94](https://github.com/VagishHemmige/sRtr/issues/94)), a
-synthetic SAF generator for tests and examples
-([\#1](https://github.com/VagishHemmige/sRtr/issues/1)), and public
-center-level tables for examples that need no DUA
-([\#13](https://github.com/VagishHemmige/sRtr/issues/13)).
+repository, a synthetic SAF generator for tests and examples, and public
+center-level tables for examples that need no DUA.
 
 ## What sRtr does not do
 

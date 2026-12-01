@@ -117,9 +117,9 @@
 <p>SRTR standard analysis files (SAFs) are restricted data. This page
 says what sRtr does to help keep them protected, what it does not do,
 and what is planned. It is a first version: sRtr’s protections are still
-being built, and each one is added here when it arrives. Planned items
-link to their GitHub issue, where the design is discussed; the <a href="https://github.com/VagishHemmige/sRtr/issues/303" class="external-link">data protection
-project</a> gathers them.</p>
+being built, and each one is added here when it arrives. The design of
+planned items is discussed in sRtr’s <a href="https://github.com/VagishHemmige/sRtr/issues/303" class="external-link">data protection
+project</a> on GitHub.</p>
 <p>Nothing here replaces your data use agreement (DUA) or your data
 security plan. They decide what you may do; sRtr can only make the safe
 path easier.</p>
@@ -128,9 +128,9 @@ path easier.</p>
 </h2>
 <table class="table">
 <colgroup>
-<col width="24%">
-<col width="63%">
-<col width="11%">
+<col width="25%">
+<col width="66%">
+<col width="7%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">Topic</th>
@@ -160,7 +160,7 @@ path</td>
 <td align="left"></td>
 <td align="left">Warns when your SAF folder is inside a git repository
 and not ignored</td>
-<td align="left">in place (<a href="https://github.com/VagishHemmige/sRtr/issues/294" class="external-link">#294</a>)</td>
+<td align="left">in place</td>
 </tr>
 <tr class="odd">
 <td align="left"><a href="#version-control">Keep SAFs out of version
@@ -179,22 +179,22 @@ columns (in sRtr’s own repository)</td>
 <td align="left"></td>
 <td align="left">Scan a project folder for files that look like SRTR
 data</td>
-<td align="left">in place (<a href="https://github.com/VagishHemmige/sRtr/issues/294" class="external-link">#294</a>)</td>
+<td align="left">in place</td>
 </tr>
 <tr class="even">
 <td align="left"></td>
 <td align="left">Check your project when sRtr is attached</td>
-<td align="left">in place (<a href="https://github.com/VagishHemmige/sRtr/issues/294" class="external-link">#294</a>)</td>
+<td align="left">in place</td>
 </tr>
 <tr class="odd">
 <td align="left"></td>
 <td align="left">Add SAF patterns to your project’s .gitignore</td>
-<td align="left">in place (<a href="https://github.com/VagishHemmige/sRtr/issues/294" class="external-link">#294</a>)</td>
+<td align="left">in place</td>
 </tr>
 <tr class="even">
 <td align="left"></td>
 <td align="left">Commit hook that stops SRTR data being committed</td>
-<td align="left">in place (<a href="https://github.com/VagishHemmige/sRtr/issues/294" class="external-link">#294</a>)</td>
+<td align="left">in place</td>
 </tr>
 <tr class="odd">
 <td align="left"><a href="#sharing-results">Share results, not
@@ -205,12 +205,12 @@ records</a></td>
 <tr class="even">
 <td align="left"></td>
 <td align="left">Small-cell check for tables and figures</td>
-<td align="left">planned (<a href="https://github.com/VagishHemmige/sRtr/issues/295" class="external-link">#295</a>)</td>
+<td align="left">planned</td>
 </tr>
 <tr class="odd">
 <td align="left"></td>
 <td align="left">Small-cell flags in summary functions</td>
-<td align="left">planned (<a href="https://github.com/VagishHemmige/sRtr/issues/11" class="external-link">#11</a>)</td>
+<td align="left">planned</td>
 </tr>
 <tr class="even">
 <td align="left"><a href="#contributing">Contributing without SRTR
@@ -223,18 +223,18 @@ SAFs</td>
 <td align="left"></td>
 <td align="left">Contributor guide to keeping SRTR data out of the
 repository</td>
-<td align="left">planned (<a href="https://github.com/VagishHemmige/sRtr/issues/94" class="external-link">#94</a>)</td>
+<td align="left">planned</td>
 </tr>
 <tr class="even">
 <td align="left"></td>
 <td align="left">Synthetic SAF generator for tests and examples</td>
-<td align="left">planned (<a href="https://github.com/VagishHemmige/sRtr/issues/1" class="external-link">#1</a>)</td>
+<td align="left">planned</td>
 </tr>
 <tr class="odd">
 <td align="left"></td>
 <td align="left">Public center-level tables for examples that need no
 DUA</td>
-<td align="left">planned (<a href="https://github.com/VagishHemmige/sRtr/issues/13" class="external-link">#13</a>)</td>
+<td align="left">planned</td>
 </tr>
 </tbody>
 </table>
@@ -354,8 +354,8 @@ differ by a little, because a reader can work out the small count by
 subtraction. <a href="checking-your-safs.html#share-counts-only">Checking sRtr on your
 own SAFs</a> explains each rule with code.</p>
 <p><strong>Planned:</strong> a function that checks tables, model output
-and figures for small cells, with the threshold set by an option (<a href="https://github.com/VagishHemmige/sRtr/issues/295" class="external-link">#295</a>), and
-small-cell flags in sRtr’s summary functions (<a href="https://github.com/VagishHemmige/sRtr/issues/11" class="external-link">#11</a>).</p>
+and figures for small cells, with the threshold set by an option, and
+small-cell flags in sRtr’s summary functions.</p>
 </div>
 <div class="section level2">
 <h2 id="assistants">AI assistants and help requests<a class="anchor" aria-label="anchor" href="#assistants"></a>
@@ -389,9 +389,8 @@ computers. Results from those runs are shared as masked aggregate
 counts. <a href="development.html">Development and how to contribute</a>
 lists work that needs no SAFs.</p>
 <p><strong>Planned:</strong> a contributor guide to keeping SRTR data
-out of the repository (<a href="https://github.com/VagishHemmige/sRtr/issues/94" class="external-link">#94</a>), a
-synthetic SAF generator for tests and examples (<a href="https://github.com/VagishHemmige/sRtr/issues/1" class="external-link">#1</a>), and
-public center-level tables for examples that need no DUA (<a href="https://github.com/VagishHemmige/sRtr/issues/13" class="external-link">#13</a>).</p>
+out of the repository, a synthetic SAF generator for tests and examples,
+and public center-level tables for examples that need no DUA.</p>
 </div>
 <div class="section level2">
 <h2 id="limits">What sRtr does not do<a class="anchor" aria-label="anchor" href="#limits"></a>

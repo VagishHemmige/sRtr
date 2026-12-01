@@ -179,8 +179,7 @@ Its defaults follow the methods of SRTR’s program-specific reports:
   failure, and treats death with a working graft as the end of
   follow-up.
 
-These defaults are provisional and are being evaluated
-([\#300](https://github.com/VagishHemmige/sRtr/issues/300)). Each has an
+These defaults are provisional and are being evaluated. Each has an
 argument if your question needs another rule; [Follow-up windows and
 death](https://vagishhemmige.github.io/sRtr/articles/follow-up-windows.md)
 explains them.

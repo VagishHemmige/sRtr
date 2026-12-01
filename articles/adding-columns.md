@@ -203,7 +203,7 @@ what the other unknown codes mean.
 | [`add_epts()`](https://vagishhemmige.github.io/sRtr/reference/add_epts.md) | Raw EPTS and the 2024 table for the candidates in the OPTN EPTS guide | Not yet |
 | [`add_donor_egfr()`](https://vagishhemmige.github.io/sRtr/reference/add_donor_egfr.md) | The equations in Inker et al. 2021, Table 2 | Yes: values on one release’s `DONOR_DECEASED` |
 | [`add_lkdpi()`](https://vagishhemmige.github.io/sRtr/reference/add_lkdpi.md) | The equation in Massie et al. 2016 | Not yet |
-| [`add_pdri()`](https://vagishhemmige.github.io/sRtr/reference/add_pdri.md) | The formula, and rounded examples from the paper ([\#93](https://github.com/VagishHemmige/sRtr/issues/93)); two copies of the paper print different BMI coefficients | Not yet |
+| [`add_pdri()`](https://vagishhemmige.github.io/sRtr/reference/add_pdri.md) | The formula, and rounded examples from the paper; two copies of the paper print different BMI coefficients | Not yet |
 | [`add_pvr()`](https://vagishhemmige.github.io/sRtr/reference/add_pvr.md) | The definition | Not yet |
 
 A check against the source shows agreement on the examples checked. A
