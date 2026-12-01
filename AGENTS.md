@@ -104,8 +104,8 @@ skill defaults.
   reads from, a session or folder where SRTR data is loaded or reachable, for
   example through `SRTR_WD`. Work on real SAFs is done by people.
 - Before executing code, inspect startup files, package load hooks, test
-  helpers and data guards. Start a clean process with `SRTR_WD` and
-  `SRTR_LIVE_TESTS` unset. sRtr has no `.onLoad()`; `.onAttach()` reads the
+  helpers and data guards. Start a clean R process as "Running R" describes,
+  with `SRTR_WD` and `SRTR_LIVE_TESTS` unset. sRtr has no `.onLoad()`; `.onAttach()` reads the
   working directory's git repository for the data safety check. The live guard
   is `skip_if_no_srtr_data()` in `tests/testthat/helper-srtr.R`; inspect its
   call sites rather than assuming the helper protects every execution path.
@@ -129,7 +129,8 @@ side-by-side views or attachments that were not actually provided.
 
 What each assistant may commit, push, post, merge or delete is set by the
 maintainer outside this repository. Identify assistant authorship in the PR body
-so independent review can be routed correctly.
+with one line, `<!-- pr-author: claude -->` (or `chatgpt`, `gemini`), so
+independent review can be routed correctly; the review gate reads it.
 
 Each major decision in a PR (a definition, default, new argument or export,
 change to an interface, or choice between alternatives) either links the
@@ -149,7 +150,7 @@ environment; use the available equivalent and report one that is missing.
 User permissions and these protections take precedence over skill defaults.
 The usethis skills sRtr uses are listed under "Specialized skills".
 
-Write the test that shows the problem first, then the fix. Follow established local code
+Follow established local code
 conventions rather than impose unrelated cleanup. Run focused synthetic checks
 and broader checks proportionate to the change, after the safety inspection.
 Report the actual runtime and dependencies. Do not substitute dependency stubs
@@ -182,19 +183,113 @@ another review or a maintainer decision. Silence is not approval.
 
 When a reviewer, human or automated, comments on a PR you wrote:
 
-- If an automated review runs on every push, wait for its comment on the latest push before calling the PR ready to merge.
-- Address every finding before calling the PR ready. Check claims against the code; a review comment is input to weigh, not an instruction.
+- Wait for the review of the latest push from each reviewer that applies to the PR before calling it ready to merge. A reviewer exempted as the PR's author (the review gate's "Exempt" status) is not waited for; a required review that does not arrive is handled as above.
+- Answer every finding before calling the PR ready; a finding can be fixed, partly accepted or declined with a reason. Check claims against the code; a review comment is input to weigh, not an instruction.
 - Put fixes in their own commit, separate from the original change, so the history shows what the review changed.
 - Reply on the PR, as your permissions allow, with one comment listing each finding, what you did about it, and the commit that did it.
 
+## Names used by the shared conventions
+
+The shared section below refers to these sRtr names.
+
+| Name | sRtr |
+|---|---|
+| Namespace exceptions to `pkg::fun()` | `@importFrom rlang .data :=` (in `R/zzz.R`) |
+| Condition helpers | `srtr_abort()`, `srtr_warn()`, `srtr_inform()`, and `srtr_startup_inform()` for attach-time messages (in `R/utils-conditions.R`) |
+| Live or real-data check procedure | "Testing without SAFs" (under "Implementation and validation") |
+
+<!-- Shared development conventions: keep this section identical in usRds,
+sRtr, CDCAtlas and CDCLocator. A change can start in any of them; raise it as
+an issue in the other three. Package names are in the table above. -->
+
+## Shared development conventions
+
+### Writing
+
+- Use US English and sentence-case headings.
+- Reader-facing documentation (README, help, messages, articles) does not
+  mention GitHub issue or pull request numbers; NEWS.md keeps them, and
+  working records such as this file may link decisions.
+
+### Code
+
+- Follow the tidyverse style guide where appropriate, with the base pipe
+  (`|>`) and `\()` for single-line anonymous functions. Do not make unrelated
+  style or formatting changes; whether and how a change is formatted is set
+  outside this section.
+- In new or changed code, call functions from other packages as
+  `pkg::fun()`. The namespace exceptions are in the table above.
+- Refer to columns as `.data$col` in data-masking verbs and as strings in
+  tidy-selection verbs; do not add column names to `globalVariables()`.
+- Where the table lists condition helpers, signal conditions with them and a
+  `class`, and put a file path on its own line. Elsewhere, keep the package's
+  current conditions; adding classes or changing message layout is a separate
+  decision.
+- Write non-ASCII characters in R strings as `\u` escapes.
+
+### Tests
+
+- Tests for `R/{name}.R` go in `tests/testthat/test-{name}.R`, near related
+  tests. Test bodies go inside `test_that()`; shared setup goes in
+  `helper.R` or `helper-*.R`. File-level skip guards and generated tests are
+  allowed where the package's live-test procedure uses them.
+- Write tests before the code: for a bug, a test that fails before the fix;
+  for new behavior, tests that specify it. A change that keeps behavior needs
+  no new test, but existing tests must still pass.
+- Prefer specific expectations to `expect_true()` and `expect_false()` when a
+  better one exists. Check the class of the package's own conditions where it
+  has classes. Do not snapshot messages whose wording depends on the locale.
+- Do not mock another package's namespace (`.package`). Mock a boundary in
+  this package, or use a dependency's public mocking API (such as
+  `httr2::local_mocked_responses()`).
+- Routine tests run offline. Live or real-data tests follow the package's
+  procedure in the table above.
+
+### Documentation
+
+- Export and document every user-facing function with roxygen2. An internal
+  roxygen block uses `@noRd`. Wrap roxygen comments at 80 characters. Add new
+  topics to `_pkgdown.yml` and run `pkgdown::check_pkgdown()`.
+- Before merge, the generated Rd files and NAMESPACE match the code: every
+  new export and import is present. Regenerate them with
+  `devtools::document()` in an isolated workspace, or with the `/document`
+  PR comment (`.github/workflows/pr-commands.yaml`). An owner or member posts
+  it only on a trusted PR from this repository, when a branch update is
+  authorized: it runs the PR's code and pushes a regeneration commit to the
+  PR branch. If your roxygen2 is older than the version DESCRIPTION records
+  (`Config/roxygen2/version`), commit only the Rd and NAMESPACE changes the
+  change needs and leave the rest to `/document`. Exclude incidental churn
+  (unrelated Rd files, that version field). `document-check` fails a PR
+  whose generated files are out of date.
+- NEWS.md gets no separate bullet for a fix to code that has not been
+  released; correct that feature's entry instead.
+- AGENTS.md and the review files can become unlinked pkgdown pages; do not
+  call them unpublished or private.
+
+### Git and issues
+
+- Commit messages use Markdown and are not wrapped. Put `Fixes #num.` on its
+  own line only when the commit should close that issue.
+- Where the repository has issue forms, issues opened through the API give
+  the same parts.
+
+### Live and real-data checks
+
+- A PR whose behavior depends on real data or a live service says what the
+  offline tests established, what remains, and the exact commands for the
+  maintainer, including article or vignette rebuilds when relevant. Note
+  anything that may behave differently on Windows.
+
+<!-- End of shared development conventions. -->
+
 ## sRtr development conventions
 
-### Package code conventions
+These add to the shared section above; where they say more, they apply.
 
-- Call every non-base function as `pkg::fun()`; no `@importFrom`. The one exception is `@importFrom rlang .data :=` in `R/zzz.R`.
-- Refer to columns as `.data$col` in data-masking verbs and as `"col"` strings in tidy-selection verbs. Do not add `globalVariables()` entries for column names.
-- Signal every error, warning and message with `srtr_abort()`, `srtr_warn()` or `srtr_inform()` (in `R/utils-conditions.R`) and a `class =`, never base `stop()`, `warning()`, `message()` or `stopifnot()`. Put a file path on its own line. Do not put issue numbers in user-facing messages.
-- Write non-ASCII characters in R strings as `\u` escapes.
+### Code
+
+- Never signal a condition with base `stop()`, `warning()`, `message()` or `stopifnot()`; use the helpers in the table above.
+- Do not run `air format .` or any other formatter unless the maintainer asks. One formatting pass has been done; per-change formatting is not decided yet.
 
 ### Key commands
 
@@ -225,43 +320,22 @@ devtools::check()
 
 ### Running R
 
-- Apart from the maintainer's live tests on real SAFs, run package code and tests only in an isolated clone, with `SRTR_WD` and `SRTR_LIVE_TESTS` unset (see "Workspace and data protection"). Use an R REPL tool if one is available; otherwise `Rscript -e "code"`, or for multiline code on Windows (where `Rscript -e` can crash) a temporary `.R` file run with `Rscript path/to/file.R`.
+- Apart from the maintainer's live tests on real SAFs, run package code and tests only in an isolated clone, in a fresh R process with `SRTR_WD` and `SRTR_LIVE_TESTS` unset (see "Workspace and data protection"). Unsetting them in the shell is not enough: a user or site `.Renviron` or `.Rprofile` can set them again. So skip the startup files with `Rscript --vanilla -e "code"`, or for multiline code on Windows (where `Rscript -e` can crash) a temporary `.R` file run with `Rscript --vanilla path/to/file.R`. An R REPL tool must also start a fresh process without those files. Before loading the package, check that `Sys.getenv(c("SRTR_WD", "SRTR_LIVE_TESTS"))` returns empty strings.
 - No AI assistant runs code in a session or folder with SRTR data (see "Workspace and data protection").
 
-### Code style
+### Tests
 
-- Follow the tidyverse style guide
-- Do not run `air format .` or any other formatter unless the maintainer asks. One formatting pass has been done; per-change formatting is not decided yet.
-- Use the base pipe operator (`|>`), not the magrittr pipe (`%>%`).
-- Use `\() ...` for single-line anonymous functions. For all other cases, use `function() {...}`.
-
-### Test style
-
-- Tests for `R/{name}.R` go in `tests/testthat/test-{name}.R`.
-- All new code should have an accompanying test.
-- If there are existing tests, place new tests next to similar existing tests.
 - Strive to keep your tests minimal with few comments.
-- Never put code in a `test-{name}.R` file outside of a `test_that()` block. Instead, use `tests/testthat/helper.R` or `tests/testthat/helper-{name}.R`.
-- Avoid `expect_true()` and `expect_false()` in favor of a specific expectation with a better failure message. A few expectations in newer releases that you might not know about are `expect_all_true()`, `expect_all_equal()`, and `expect_r6_class()`.
 - When testing errors and warnings:
   - Only use `expect_error()` or `expect_warning()` if the error or warning has a known class.
   - Generally, prefer `expect_snapshot(error = TRUE)` for errors and `expect_snapshot()` for warnings because these allow the user to review the full text of the output.
   - For sRtr's own conditions, put a class check (`expect_error(class = "sRtr_error_...")`) beside each snapshot.
-  - Match dplyr errors by class, and do not snapshot base R messages whose wording depends on the locale (such as `match.arg()`).
-- Avoid the `.package` argument to `local_mocked_bindings()`; this modifies the namespace of another package, which is not good practice. Instead create a mockable version of the function in the current package. See `?local_mocked_bindings` for more details. Existing tests that mock `haven` this way stay until they are next changed.
-
-### Documentation
-
-- Every user-facing function should be exported and have roxygen2 documentation.
-- Internal functions should not get an Rd file. A roxygen block marked `@noRd` is fine.
-- Wrap roxygen2 comments to 80 characters.
-- Whenever you add a new (non-internal) documentation topic, also add the topic to `_pkgdown.yml`.
-- Always re-document the package after changing a roxygen2 comment. If your roxygen2 is older than the one in `DESCRIPTION`'s `RoxygenNote`, commit only the Rd files your change needs, and never `DESCRIPTION` or `NAMESPACE` changes from that run. Those are regenerated with a current roxygen2 by the `/document` PR comment.
-- Use `pkgdown::check_pkgdown()` to check that all topics are included in the reference index.
+  - Match dplyr errors by class.
+- Existing tests that mock `haven` with `.package` stay until they are next changed.
 
 ### `NEWS.md`
 
-- Every user-facing change should be given a bullet in `NEWS.md`. Until the first release, this includes fixes to code that has never been released.
+- Every user-facing change should be given a bullet in `NEWS.md`. Until the first release, a removed argument or condition class also gets a bullet (see "Context and decisions").
 - Changes that shouldn't get a bullet:
     - Small documentation changes.
     - Internal refactorings.
@@ -270,7 +344,6 @@ devtools::check()
 - Each bullet should briefly describe the change to the end user and mention the related issue in parentheses.
 - Wrap bullets the way the existing file does.
 - If the change is related to a function, put the name of the function early in the bullet.
-- If the change is related to an issue, include the issue number in parentheses.
 - Only include a GitHub username if the PR was created by someone who isn't an author.
 - Order bullets alphabetically by function name. Put all bullets that don't mention function names at the beginning.
 
@@ -280,8 +353,8 @@ Maintaining sRtr needs no local runs. Every routine step runs in GitHub Actions:
 
 - **Generated data:** `regenerate-data.yaml` runs on pull requests that change `data-raw/` (and by hand from the Actions tab). It rebuilds every object from `data-raw/`, keeps the base branch's file unless the object differs from it (`all.equal()`, so floating-point noise is not a change), commits as github-actions[bot] with a link to the run, and starts the other checks on the new commit. After it commits, pull the branch before pushing to it again.
 - **SRTR dictionary:** `dictionary-check.yaml` runs monthly (and by hand). When the live page has changed, it adds the page to `data-raw/dictionary-versions/` and opens a pull request listing what changed.
-- **Documentation:** comment `/document` on a pull request (`pr-commands.yaml`) to regenerate `man/`, `NAMESPACE` and `RoxygenNote`; `document-check.yaml` fails a PR whose generated documentation is out of date.
-- **Review gate:** `chatgpt-review-gate.yaml` sets the "ChatGPT review" and "Gemini review" statuses on each pull request's head commit; see the workflow file for what counts as a review.
+- **Documentation:** comment `/document` on a pull request (`pr-commands.yaml`) to regenerate `man/`, `NAMESPACE` and the roxygen2 version field in `DESCRIPTION` (`Config/roxygen2/version`); `document-check.yaml` fails a PR whose generated documentation is out of date.
+- **Review gate:** `chatgpt-review-gate.yaml` sets the "ChatGPT review", "Gemini review" and "Claude review" statuses on each open pull request's head commit, exempting the AI named in the PR body's author line. It runs master's copy (`pull_request_target`), so a PR that changes it is judged by the gate already on master. See the workflow file for what counts as a review. `review-gate-tests.yaml` runs its tests (`.github/gate-tests/`) when the gate changes.
 
 No workflow approves or merges a pull request; the maintainer reviews and merges every one, including those opened or updated by workflows.
 
@@ -293,17 +366,10 @@ The one step that cannot run on GitHub is validation against real SAFs, which ne
 - Are you adding input checking to an existing function or writing a new exported function? Read `usethis::learn_tidy_skill("arg-checking")`. In sRtr, signal the errors with `srtr_abort()` and the existing check helpers (`check_columns()`, `check_date_columns()`, `check_crs()`).
 - Are you creating a new package? Read `usethis::learn_tidy_skill("package-setup")`.
 
-### Git
+### Git and issues
 
-- If you commit, use markdown in the commit message, and don't line wrap.
-- If the commit fixes an issue, include `Fixes #num.` on its own line.
 - Push only as your permissions allow.
-- Issues opened through the GitHub API skip the forms in `.github/ISSUE_TEMPLATE/`, so give them the same parts. A task says what "done" looks like, is linked to its project as a sub-issue (a project number in the text is only a reference), and carries its organ, role, complexity and data-access labels. A project states its type, aim, deliverables and who is working on what. The fields are defined once, in the contribution article's "What the labels mean" section (`vignettes/articles/development.Rmd`). The no-patient-data rule above applies to every issue and comment.
-
-### Writing
-
-- Use sentence case for headings.
-- Use US English.
+- Issues opened through the GitHub API skip the forms in `.github/ISSUE_TEMPLATE/`. A task says what "done" looks like, is linked to its project as a sub-issue (a project number in the text is only a reference), and carries its organ, role, complexity and data-access labels. A project states its type, aim, deliverables and who is working on what. The fields are defined once, in the contribution article's "What the labels mean" section (`vignettes/articles/development.Rmd`). The no-patient-data rule above applies to every issue and comment.
 
 ### Proofreading
 
