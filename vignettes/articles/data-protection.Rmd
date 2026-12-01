@@ -9,10 +9,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 SRTR standard analysis files (SAFs) are restricted data. This page says what
 sRtr does to help keep them protected, what it does not do, and what is
 planned. It is a first version: sRtr's protections are still being built, and
-each one is added here when it arrives. Planned items link to their GitHub
-issue, where the design is discussed; the
+each one is added here when it arrives. The design of planned items is
+discussed in sRtr's
 [data protection project](https://github.com/VagishHemmige/sRtr/issues/303)
-gathers them.
+on GitHub.
 
 Nothing here replaces your data use agreement (DUA) or your data security
 plan. They decide what you may do; sRtr can only make the safe path easier.
@@ -20,7 +20,6 @@ plan. They decide what you may do; sRtr can only make the safe path easier.
 # At a glance
 
 ```{r protections, echo = FALSE}
-repo <- "https://github.com/VagishHemmige/sRtr"
 sections <- c(
   "reads-and-writes" = "Where sRtr reads and writes",
   "version-control" = "Keep SAFs out of version control",
@@ -59,12 +58,7 @@ protections <- protections[order(protections$section), ]
 shown <- data.frame(
   Topic = sprintf("[%s](#%s)", sections[as.character(protections$section)], protections$section),
   Protection = protections$protection,
-  Status = ifelse(
-    nzchar(trimws(protections$issue)),
-    sprintf("%s ([#%s](%s/issues/%s))", protections$status,
-            protections$issue, repo, protections$issue),
-    protections$status
-  )
+  Status = protections$status
 )
 # Name each topic once, on its first row.
 shown$Topic[duplicated(protections$section)] <- ""
@@ -182,10 +176,8 @@ sRtr on your own SAFs](checking-your-safs.html#share-counts-only) explains
 each rule with code.
 
 **Planned:** a function that checks tables, model output and figures for
-small cells, with the threshold set by an option
-([#295](https://github.com/VagishHemmige/sRtr/issues/295)), and small-cell
-flags in sRtr's summary functions
-([#11](https://github.com/VagishHemmige/sRtr/issues/11)).
+small cells, with the threshold set by an option, and small-cell flags in
+sRtr's summary functions.
 
 # AI assistants and help requests {#assistants}
 
@@ -214,12 +206,9 @@ their own computers. Results from those runs are shared as masked aggregate
 counts. [Development and how to contribute](development.html) lists work
 that needs no SAFs.
 
-**Planned:** a contributor guide to keeping SRTR data out of the repository
-([#94](https://github.com/VagishHemmige/sRtr/issues/94)), a synthetic SAF
-generator for tests and examples
-([#1](https://github.com/VagishHemmige/sRtr/issues/1)), and public
-center-level tables for examples that need no DUA
-([#13](https://github.com/VagishHemmige/sRtr/issues/13)).
+**Planned:** a contributor guide to keeping SRTR data out of the repository,
+a synthetic SAF generator for tests and examples, and public center-level
+tables for examples that need no DUA.
 
 # What sRtr does not do {#limits}
 

@@ -163,7 +163,7 @@ own missing code (`"."`, labelled `"Missing"`) counts as missing. See
 | `add_epts()` | Raw EPTS and the 2024 table for the candidates in the OPTN EPTS guide | Not yet |
 | `add_donor_egfr()` | The equations in Inker et al. 2021, Table 2 | Yes: values on one release's `DONOR_DECEASED` |
 | `add_lkdpi()` | The equation in Massie et al. 2016 | Not yet |
-| `add_pdri()` | The formula, and rounded examples from the paper ([#93](https://github.com/VagishHemmige/sRtr/issues/93)); two copies of the paper print different BMI coefficients | Not yet |
+| `add_pdri()` | The formula, and rounded examples from the paper; two copies of the paper print different BMI coefficients | Not yet |
 | `add_pvr()` | The definition | Not yet |
 
 A check against the source shows agreement on the examples checked. A

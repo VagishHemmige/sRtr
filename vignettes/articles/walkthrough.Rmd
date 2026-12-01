@@ -229,8 +229,7 @@ Its defaults follow the methods of SRTR's program-specific reports:
 - **Death-censored graft failure** (`TFL_GRAFT_DT`) counts only graft
   failure, and treats death with a working graft as the end of follow-up.
 
-These defaults are provisional and are being evaluated
-([#300](https://github.com/VagishHemmige/sRtr/issues/300)). Each has an
+These defaults are provisional and are being evaluated. Each has an
 argument if your question needs another rule;
 [Follow-up windows and death](follow-up-windows.html) explains them.
 

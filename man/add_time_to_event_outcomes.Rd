@@ -141,7 +141,7 @@ your own SAFs} guide).
 event and censoring columns (\code{REC_DEATH_DT_COMPOSITE_BINARY}, \verb{_CENSOR},
 \verb{_days}) depend on \code{death_window}. Counting deaths found after last
 follow-up while censoring survivors at last follow-up would overstate
-mortality (#18).
+mortality.
 
 Two graft failure outcomes are added. \strong{All-cause graft failure}
 (\code{GRAFT_FAIL_ALL_CAUSE_DT}, or \code{GRAFT_FAIL_ALL_CAUSE_DT_KI} and
