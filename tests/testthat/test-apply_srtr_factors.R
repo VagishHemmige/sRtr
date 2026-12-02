@@ -65,7 +65,8 @@ test_that("apply_srtr_factors outputs verbose messages", {
     type = "message"
   )
 
-  expect_match(output, "Labeled variable:", fixed = TRUE, all = FALSE)
+  # A count, so a failure on a real file prints no message text.
+  expect_gt(sum(grepl("Labeled variable:", output, fixed = TRUE)), 0)
 })
 
 # ---- Offline tests: a tiny made-up table, no SAF needed ----
