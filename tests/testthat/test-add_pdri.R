@@ -139,21 +139,21 @@ testthat::test_that("Groupwise mean-impute works; grouping preserved; source col
 
   out <- add_pdri(df, mean_impute = TRUE, variant = "PA")
 
-  # Original NAs remain in the source df
-  testthat::expect_true(any(is.na(df$DON_AGE_IN_MONTHS)))
+  # The input columns come back unchanged: imputation does not overwrite them
+  testthat::expect_equal(dplyr::ungroup(out)[names(df)], dplyr::ungroup(df))
 
   # Grouping preserved
   testthat::expect_setequal(dplyr::group_vars(out), "grp")
 
   # New column added
-  testthat::expect_true("PDRI" %in% names(out))
+  testthat::expect_contains(names(out), "PDRI")
 
   # Imputation allowed PDRI to compute (no NA solely due to those imputed fields)
   testthat::expect_true(all(!is.na(out$PDRI)))
 })
 
 testthat::test_that("add_pdri() is exported", {
-  testthat::expect_true("add_pdri" %in% getNamespaceExports("sRtr"))
+  testthat::expect_contains(getNamespaceExports("sRtr"), "add_pdri")
 })
 
 fake_donors <- function() {

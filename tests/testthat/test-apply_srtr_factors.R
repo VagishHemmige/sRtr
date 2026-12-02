@@ -65,7 +65,8 @@ test_that("apply_srtr_factors outputs verbose messages", {
     type = "message"
   )
 
-  expect_true(any(grepl("Labeled variable:", output)))
+  # A count, so a failure on a real file prints no message text.
+  expect_gt(sum(grepl("Labeled variable:", output, fixed = TRUE)), 0)
 })
 
 # ---- Offline tests: a tiny made-up table, no SAF needed ----
@@ -185,7 +186,10 @@ test_that("unknown_codes = 'na' drops codes outside the format, with a warning",
     class = "sRtr_warning_unknown_codes"
   )
   expect_equal(as.character(out$CAN_ABO), c("A: A", NA))
-  expect_false("FAKE_ABO: not in format" %in% levels(out$CAN_ABO))
+  expect_equal(
+    intersect(levels(out$CAN_ABO), "FAKE_ABO: not in format"),
+    character()
+  )
 })
 
 test_that("unknown_codes = 'error' stops on a code outside the format", {
@@ -396,7 +400,10 @@ test_that("kept names never merge two codes, even next to a label like a kept na
 
   expect_length(unique(as.character(out)), 2)
   expect_equal(as.character(out)[1], as.character(out)[3])
-  expect_false(as.character(out)[1] %in% c(fmt_map$Label, as.character(out)[2]))
+  expect_equal(
+    intersect(as.character(out)[1], c(fmt_map$Label, as.character(out)[2])),
+    character()
+  )
 })
 
 test_that("an unmarked factor sent to the catch-all is reported", {
@@ -446,7 +453,7 @@ test_that("kept codes are recorded with the names they were given", {
     unname(kept[as.character(out$DON_EBV_IGG)[3]]),
     "u: not in format"
   )
-  expect_true(all(names(kept) %in% levels(out$DON_EBV_IGG)))
+  expect_in(names(kept), levels(out$DON_EBV_IGG))
 })
 
 test_that("a column with no kept codes has no record of them", {

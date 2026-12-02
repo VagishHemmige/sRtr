@@ -136,7 +136,7 @@ test_that("overrides change the rule for one variable only", {
   )
 
   expect_equal(out$DON_ANTI_CMV[5], "ND")
-  expect_true(is.na(out$CAN_MALIG[6]))
+  expect_identical(out$CAN_MALIG[6], NA_character_)
 })
 
 test_that("reason = 'all' tags recognised codes that were kept", {
@@ -157,7 +157,7 @@ test_that("output = 'append' keeps the original columns", {
 
   expect_identical(out[names(df)], df)
   expect_equal(out$DON_ANTI_CMV_NORM, c("P", "N", NA, "I", NA, NA, NA, NA))
-  expect_false("DON_ANTI_CMV_MISS" %in% names(out))
+  expect_null(out[["DON_ANTI_CMV_MISS"]])
 })
 
 test_that("cols limits the variables that are normalized", {
@@ -168,7 +168,7 @@ test_that("cols limits the variables that are normalized", {
   )
 
   expect_equal(out$DON_ANTI_CMV, fake_tx_ki_values()$DON_ANTI_CMV)
-  expect_true(is.na(out$CAN_MALIG[4]))
+  expect_identical(out$CAN_MALIG[4], NA_character_)
 })
 
 test_that("na_level makes missing an explicit last level or value", {
@@ -334,7 +334,10 @@ test_that("extra_codes override a format's own code, raw or labelled", {
   expect_equal(is.na(from_labelled$DON_ANTI_CMV), c(TRUE, FALSE, TRUE))
   expect_equal(from_raw$DON_ANTI_CMV_MISS, c("unknown", NA, "unknown"))
   expect_equal(from_labelled$DON_ANTI_CMV_MISS, from_raw$DON_ANTI_CMV_MISS)
-  expect_false("I: Indeterminate" %in% levels(from_labelled$DON_ANTI_CMV))
+  expect_equal(
+    intersect(levels(from_labelled$DON_ANTI_CMV), "I: Indeterminate"),
+    character()
+  )
   for (detail in c("type", "code")) {
     expect_equal(
       srtr_missing_report(labelled, extra_codes = extra, detail = detail),

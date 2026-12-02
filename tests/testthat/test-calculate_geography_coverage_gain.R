@@ -36,8 +36,10 @@ fake_circles <- function(x, y, name) {
 
 test_that("calculate_geography_coverage_gain() runs without dplyr or sf attached", {
   skip_if_not_installed("sf")
-  expect_false("package:sf" %in% search())
-  expect_false("package:dplyr" %in% search())
+  expect_equal(
+    intersect(search(), c("package:sf", "package:dplyr")),
+    character()
+  )
 
   # Radius-0.6 circles reach the edges of neighbouring squares (distance 0.5)
   # but not diagonal corners (distance 0.71).
@@ -215,7 +217,7 @@ test_that("output = 'wide' gives one row with var_measure columns", {
 
   expect_equal(nrow(long), 2)
   expect_equal(nrow(wide), 1)
-  expect_false("coverage_var" %in% names(wide))
+  expect_null(wide[["coverage_var"]])
   expect_equal(wide$area_cases_newly_covered, 45.6)
   expect_equal(wide$area_noncases_newly_covered, 456)
   expect_equal(wide$area_noncases_pct_combined_covered, 0.564)
