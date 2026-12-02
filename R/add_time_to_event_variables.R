@@ -919,6 +919,15 @@ add_time_to_event_outcomes <- function(
         prefix = prefix,
         units = "days",
       )
+    #DRAFT (#242): a dated report whose window has no known end cannot be
+    #placed inside or outside the window, so the window-specific status is
+    #unknown (NA), not 0. A death before the report rules it out (0).
+    start <- df$REC_TX_DT
+    unplaced <- !is.na(report) &
+      (is.na(start) | report >= start) &
+      is.na(windowed$censor) &
+      !(!is.na(death) & death < report)
+    df[[paste0(prefix, "_BINARY")]][unplaced] <- NA_integer_
     #Whether the report is dated on the day of death: such a report may come
     #from the form filed at death, so the event may be earlier.
     df[[paste0(prefix, "_DEATH_DAY")]] <- dplyr::if_else(
@@ -953,7 +962,8 @@ add_time_to_event_outcomes <- function(
       source %in% "follow_up_undated",
       what = "had a rejection reported only on follow-up forms with no date",
       noun = "rejection",
-      class = "undated_follow_up_report"
+      class = "undated_follow_up_report",
+      status = NA_integer_
     )
   }
   if ("FIRST_FU_MALIG_STATUS" %in% names(df)) {
@@ -963,7 +973,8 @@ add_time_to_event_outcomes <- function(
       undated$FIRST_FU_MALIG_DATE %in% TRUE,
       what = "had a malignancy reported only on follow-up forms with no date",
       noun = "malignancy",
-      class = "undated_follow_up_report"
+      class = "undated_follow_up_report",
+      status = NA_integer_
     )
   }
 
@@ -1225,7 +1236,8 @@ add_time_to_event_outcomes <- function(
 #' @param what,noun,class The warning's description of the rows, the event's
 #'   name, and the warning's class.
 #' @noRd
-.srtr_mark_undated <- function(df, prefix, undated, what, noun, class) {
+.srtr_mark_undated <- function(df, prefix, undated, what, noun, class,
+                               status = 1L) {
   if (!any(undated)) {
     return(df)
   }
@@ -1234,17 +1246,22 @@ add_time_to_event_outcomes <- function(
     names(df),
     value = TRUE
   )
-  df[[paste0(prefix, "_BINARY")]][undated] <- 1L
+  df[[paste0(prefix, "_BINARY")]][undated] <- status
   df[[paste0(prefix, "_CENSOR")]][undated] <- as.Date(NA)
   for (col in time_col) {
     df[[col]][undated] <- NA_real_
   }
   n <- sum(undated)
   as_what <- if (n == 1) paste("a", noun) else paste0(noun, "s")
+  detail <- if (is.na(status)) {
+    "{cli::qty(n)}{?Its/Their} status inside the follow-up window is unknown: {.field {prefix}_BINARY} and the time are {.code NA}."
+  } else {
+    "{cli::qty(n)}{?It counts/They count} as {as_what} with an unknown time: {.field {prefix}_BINARY} is 1 and the time is {.code NA}."
+  }
   srtr_warn(
     c(
       "{n} recipient{?s} {what}.",
-      "i" = "{cli::qty(n)}{?It counts/They count} as {as_what} with an unknown time: {.field {prefix}_BINARY} is 1 and the time is {.code NA}."
+      "i" = detail
     ),
     class = class,
     n = n
