@@ -17,11 +17,9 @@ test_that("load_srtr_file loads expected data and attaches metadata", {
   # Check return type and content
   expect_s3_class(result, "data.frame")
   expect_gt(nrow(result), 0)
-  expect_true("PX_ID" %in% names(result)) # Adjust to match a known column
+  expect_contains(names(result), "PX_ID")
 
   # Check attached attributes
-  expect_true(!is.null(attr(result, "source_path")))
-  expect_true(!is.null(attr(result, "file_key")))
   expect_match(attr(result, "file_key"), "TX_HR", ignore.case = TRUE)
   expect_type(attr(result, "source_path"), "character")
   expect_true(file.exists(attr(result, "source_path")))

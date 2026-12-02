@@ -40,7 +40,10 @@ test_that("flag columns with no format use the variables table", {
   expect_equal(count_of(report, "CAN_MALIG", "sas_missing"), 1L)
   expect_equal(count_of(report, "CAN_MALIG", "unknown"), 2L)
   expect_equal(count_of(report, "CAN_MALIG", "not_done"), 1L)
-  expect_true(all(is.na(report$format[report$variable == "CAN_MALIG"])))
+  expect_identical(
+    unique(report$format[report$variable == "CAN_MALIG"]),
+    NA_character_
+  )
 })
 
 test_that("labelled columns give the same counts as raw codes", {
@@ -57,7 +60,7 @@ test_that("labelled columns give the same counts as raw codes", {
 test_that("columns the tables do not cover are left out, and percent is of all rows", {
   report <- srtr_missing_report(fake_tx_ki(), file_key = "TX_KI")
 
-  expect_false("FAKE_ID" %in% report$variable)
+  expect_equal(intersect(report$variable, "FAKE_ID"), character())
   expect_equal(
     report$percent[
       report$variable == "DON_ANTI_CMV" & report$missing_type == "unknown"
@@ -93,7 +96,7 @@ test_that("detail = 'code' lists every classified code, with zero counts", {
   expect_equal(report$n[report$code %in% "U"], 2L)
   expect_equal(report$n[report$code %in% "I"], 0L)
   expect_equal(report$meaning[report$code %in% "ND"], "ND: Not Done")
-  expect_false(any(report$code %in% c("P", "N")))
+  expect_equal(intersect(report$code, c("P", "N")), character())
 })
 
 test_that("cols limits the report and unknown columns are an error", {
@@ -129,7 +132,7 @@ test_that("without a file key, a variable whose format differs by file is skippe
     class = "sRtr_message_no_file_key"
   )
 
-  expect_false("CAN_DGN2" %in% report$variable)
+  expect_equal(intersect(report$variable, "CAN_DGN2"), character())
   with_key <- srtr_missing_report(df, file_key = "CAND_LIIN")
   expect_equal(count_of(with_key, "CAN_DGN2", "unknown"), 2L)
 })
@@ -192,7 +195,7 @@ test_that("no missing meaning doubles as an ordinary code of its format", {
     paste(codes$Format, codes$Code)
   )]
 
-  expect_true(all(clash_type %in% clash$missing_type & !is.na(clash_type)))
+  expect_in(clash_type, stats::na.omit(clash$missing_type))
 })
 
 test_that("labelling keeps the type of codes its format does not list", {
@@ -203,7 +206,12 @@ test_that("labelling keeps the type of codes its format does not list", {
     apply_srtr_factors(raw, file_key = "DONOR_DECEASED")
   )
 
-  expect_true(any(grepl(": not in format", levels(labelled$DON_EBV_IGG))))
+  expect_match(
+    levels(labelled$DON_EBV_IGG),
+    ": not in format",
+    fixed = TRUE,
+    all = FALSE
+  )
   for (detail in c("type", "code")) {
     from_raw <- srtr_missing_report(
       raw,
@@ -261,7 +269,7 @@ test_that("a value that is not a classified code never appears in the report", {
     report <- srtr_missing_report(input, file_key = "TX_KI", detail = "code")
     shown <- unlist(lapply(report, as.character))
 
-    expect_false(any(grepl("SENTINEL|stray", shown)))
+    expect_no_match(shown, "SENTINEL|stray")
     expect_equal(
       report$n[
         report$variable == "DON_ANTI_CMV" &
