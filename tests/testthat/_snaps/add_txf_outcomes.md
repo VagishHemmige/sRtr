@@ -46,6 +46,18 @@
       1 recipient had a malignancy reported only on follow-up forms with no date.
       i It counts as a malignancy with an unknown time: FIRST_FU_MALIG_DATE_BINARY is 1 and the time is `NA`.
 
+# the undated-report warning names more than one event correctly
+
+    Code
+      out <- add_time_to_event_outcomes(df)
+    Condition
+      Warning:
+      2 recipients had a rejection reported only on follow-up forms with no date.
+      i They count as rejections with an unknown time: FIRST_REJ_DATE_BINARY is 1 and the time is `NA`.
+      Warning:
+      2 recipients had a malignancy reported only on follow-up forms with no date.
+      i They count as malignancies with an unknown time: FIRST_FU_MALIG_DATE_BINARY is 1 and the time is `NA`.
+
 # a registration with two different transplant dates is an error
 
     Code

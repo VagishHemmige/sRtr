@@ -919,6 +919,27 @@ test_that("an event reported only on undated forms is reported", {
   expect_snapshot(out <- add_time_to_event_outcomes(df))
 })
 
+test_that("the undated-report warning names more than one event correctly", {
+  df <- window_cohort()[1:2, ]
+  forms <- tibble::tibble(
+    TRR_ID = c(900001, 900002),
+    ORG_TY = "KI",
+    TFL_MALIG = "Y",
+    TFL_ACUTE_REJ_EPISODE = "1: Yes, at least one episode treated with anti-rejection agent",
+    TFL_PX_STAT_DT = as.Date(NA)
+  )
+  local_mocked_bindings(load_srtr_file = function(...) forms)
+
+  expect_warning(
+    expect_warning(
+      add_time_to_event_outcomes(df),
+      class = "sRtr_warning_undated_follow_up_report"
+    ),
+    class = "sRtr_warning_undated_follow_up_report"
+  )
+  expect_snapshot(out <- add_time_to_event_outcomes(df))
+})
+
 test_that("a registration's transplant date is used whichever row has it", {
   # 900001 twice: one row has no transplant date. Reports before and after
   # the transplant; the later one counts, whichever row comes first.
