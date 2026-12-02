@@ -944,7 +944,7 @@ add_time_to_event_outcomes <- function(
       prefix,
       source %in% "admission_undated",
       what = "had a treated rejection during the transplant admission with no usable length of stay or discharge date",
-      noun = "rejection",
+      noun = c("rejection", "rejections"),
       class = "undated_admission_rejection"
     )
     df <- .srtr_mark_undated(
@@ -952,7 +952,7 @@ add_time_to_event_outcomes <- function(
       prefix,
       source %in% "follow_up_undated",
       what = "had a rejection reported only on follow-up forms with no date",
-      noun = "rejection",
+      noun = c("rejection", "rejections"),
       class = "undated_follow_up_report"
     )
   }
@@ -962,7 +962,7 @@ add_time_to_event_outcomes <- function(
       "FIRST_FU_MALIG_DATE",
       undated$FIRST_FU_MALIG_DATE %in% TRUE,
       what = "had a malignancy reported only on follow-up forms with no date",
-      noun = "malignancy",
+      noun = c("malignancy", "malignancies"),
       class = "undated_follow_up_report"
     )
   }
@@ -1222,8 +1222,8 @@ add_time_to_event_outcomes <- function(
 #' censoring date and time, so it drops out of time-to-event models instead
 #' of counting as event-free. Warns with the count.
 #' @param undated Logical, one per row: the rows to mark.
-#' @param what,noun,class The warning's description of the rows, the event's
-#'   name, and the warning's class.
+#' @param what,class The warning's description of the rows and its class.
+#' @param noun The event's name, singular and plural.
 #' @noRd
 .srtr_mark_undated <- function(df, prefix, undated, what, noun, class) {
   if (!any(undated)) {
@@ -1240,7 +1240,7 @@ add_time_to_event_outcomes <- function(
     df[[col]][undated] <- NA_real_
   }
   n <- sum(undated)
-  as_what <- if (n == 1) paste("a", noun) else paste0(noun, "s")
+  as_what <- if (n == 1) paste("a", noun[[1]]) else noun[[2]]
   srtr_warn(
     c(
       "{n} recipient{?s} {what}.",
