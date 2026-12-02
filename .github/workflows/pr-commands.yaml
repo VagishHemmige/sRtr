@@ -1,8 +1,9 @@
 # Workflow derived from https://github.com/r-lib/actions/tree/v2/examples
 # Need help debugging build failures? Start at https://github.com/r-lib/actions#where-to-find-help
 #
-# Comment `/document` on a pull request to regenerate man/, NAMESPACE and
-# DESCRIPTION's RoxygenNote with the current roxygen2, committed to the PR branch.
+# Comment `/document` on a pull request to regenerate man/, NAMESPACE and the
+# roxygen2 version field in DESCRIPTION (`Config/roxygen2/version`) with the
+# current roxygen2, committed to the PR branch.
 # Only the repository owner or members can trigger it. It runs the PR's code,
 # so use it only on PRs you trust.
 # GitHub runs comment-triggered workflows from the default branch, so this
