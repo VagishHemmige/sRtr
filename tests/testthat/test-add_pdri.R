@@ -139,8 +139,8 @@ testthat::test_that("Groupwise mean-impute works; grouping preserved; source col
 
   out <- add_pdri(df, mean_impute = TRUE, variant = "PA")
 
-  # Original NAs remain in the source df
-  testthat::expect_equal(df$DON_AGE_IN_MONTHS, c(300, NA, 200, NA))
+  # The input columns come back unchanged: imputation does not overwrite them
+  testthat::expect_equal(dplyr::ungroup(out)[names(df)], dplyr::ungroup(df))
 
   # Grouping preserved
   testthat::expect_setequal(dplyr::group_vars(out), "grp")
